@@ -1,14 +1,4 @@
-# Excrcise: claculate tree likelihood
-
-Try coding your own Likelihood algorithm that calculates likelihood of a
-state pattern given: (1) tree, (2) rate matrix with specified
-parameters, and (3) specified initial vector of probabilities at tree
-root. Make this algorithm working for a 3-taxon tree. Your toy algorithm
-should work like the Felsentein’s pruning algorithm from today’s
-lecture. Use binary characters for brevity.
-
-Before, coding the Ln algorithm, simulate a tree and note the main data
-structures that store the tree topology and branch lengths
+# Excrcise 1: Calculate the tree likelihood
 
 ``` r
 # install packages if you do not have them
@@ -37,6 +27,19 @@ library (expm)
 
 ``` r
 set.seed(100)
+```
+
+Try coding your own Likelihood algorithm that calculates likelihood of a
+state pattern given: (1) tree, (2) rate matrix with specified
+parameters, and (3) specified initial vector of probabilities at tree
+root. Make this algorithm working for a 3-taxon tree. Your toy algorithm
+should work like the Felsentein’s pruning algorithm from today’s
+lecture. Use binary characters for brevity.
+
+Before, coding the Ln algorithm, simulate a tree and note the main data
+structures that store the tree topology and branch lengths
+
+``` r
 tr <- read.tree("3_taxon.tree")
 # now plot
 plot(tr)
@@ -45,7 +48,7 @@ edgelabels() # green
 tiplabels()  # yellow
 ```
 
-![](Ln_estimation_files/figure-markdown_github/unnamed-chunk-2-1.png)
+![](Ln_estimation_files/figure-markdown_github/unnamed-chunk-3-1.png)
 
 Let’s imagine that our taxa at tips (t1, t2, t3) have the following
 character states (we use a binary character)
@@ -80,7 +83,7 @@ tr$edge.length
 
     ## [1] 1.0000000 0.5740947 0.4259053 0.4259053
 
-# Answer to the Exercise: Calculating Likelihood on tree
+# Felsentein’s pruning algorithm
 
 See the slides for Felsentein’s pruning algorithm.
 
@@ -89,21 +92,30 @@ The general steps of the algorithm are as follows:
 1.  Initialize *Q* matrix and *π* (initial vector at the tree root)
 2.  Recode data at tips as probabilities
 3.  Calculate conditional likelihoods *L*<sub>*c*</sub> at each node by
-    traversing the tree from tips to roots.
-    -   For two branches – left and right (*b*<sub>*l*</sub> and
-        *b*<sub>*r*</sub>) – and their corresponding tip probabilities
-        (*T*<sub>*l*</sub>, *T*<sub>*r*</sub>, both column vectors), the
-        conditional likelihood is
-        *L*<sub>*c*</sub> = *e*<sup>*Q**b*<sub>*l*</sub></sup>*T*<sub>*l*</sub> \* *e*<sup>*Q**b*<sub>*r*</sub></sup>*T*<sub>*r*</sub>.
+    traversing the tree from tips to root.
+    -   At each node get the lengths for the descending left and right
+        branches (*b*<sub>*l*</sub> and *b*<sub>*r*</sub>).
+    -   At each node get the descending conditional probabilities (or
+        the tip probabilities). We denote them by *L*<sub>*l*</sub>,
+        *L*<sub>*r*</sub> as left and right conditional probabilities
+        respectively. Both are column vectors in this notation.
+    -   The conditional likelihood at a node is:
+        *L*<sub>*c*</sub> = *e*<sup>*Q**b*<sub>*l*</sub></sup>*L*<sub>*l*</sub> \* *e*<sup>*Q**b*<sub>*r*</sub></sup>*L*<sub>*r*</sub>.
     -   Since R does not have inbuilt functionality for column vectors,
-        *T*<sub>*l*</sub>, *T*<sub>*r*</sub> can be treated as row
-        vectors through the following conversion
-        *L*<sub>*c*</sub> = *T*<sub>*l*</sub>(*e*<sup>*Q**b*<sub>*l*</sub></sup>)<sup>**T**</sup> \* *T*<sub>*r*</sub>(*e*<sup>*Q**b*<sub>*r*</sub></sup>)<sup>**T**</sup>,
-        where <sup>**T**</sup> is a matrix transpose
+        we treat *L*<sub>*l*</sub>, *L*<sub>*r*</sub> as row vectors
+        through the following conversion that uses matrix transpose
+        (denotes as <sup>**T**</sup>):
+        *e*<sup>*Q**b*<sub>*l*</sub></sup>*L*<sub>*l*</sub> = *L*<sub>*l*</sub>(*e*<sup>*Q**b*<sub>*l*</sub></sup>)<sup>**T**</sup>.
+        The same holds for *L*<sub>*r*</sub>.
+    -   So, the conditional likelihood at a node is:
+        *L*<sub>*c*</sub> = *L*<sub>*l*</sub>(*e*<sup>*Q**b*<sub>*l*</sub></sup>)<sup>**T**</sup> \* *L*<sub>*r*</sub>(*e*<sup>*Q**b*<sub>*r*</sub></sup>)<sup>**T**</sup>.
 4.  Upon reaching root, the tree likelihood is
-    *L* = *s**u**m*(*L*<sub>*c*</sub>*π*)
+    *L* = *s**u**m*(*L*<sub>*c*</sub>*π*). It is a weighted sum the
+    conditinal likelihoods weighted by the initial vector at the root.
 
-#### 1. Initializing Q and pi
+# Example of the Felsentein’s pruning algorithm
+
+## Step 1. Initializing Q and pi
 
 ``` r
 Q <- matrix(
@@ -126,7 +138,7 @@ pi
 
     ## [1] 0.5 0.5
 
-#### 2. Recoding data at tips as probabilities
+## Step 2. Recoding data at tips as probabilities
 
 We represent the tip probability vectors as matrix where each row is an
 obervation at the tip
@@ -160,7 +172,7 @@ print(data.probs)
     ## t2    1    0
     ## t3    0    1
 
-#### 3. Calculating conditional likelihoods
+## Step 3. Calculating conditional likelihoods
 
 ``` r
 # Let's plot a tree to see its structure that is encoded on the objects tr$edge and tr$edge.length
@@ -170,7 +182,7 @@ edgelabels()
 tiplabels()
 ```
 
-![](Ln_estimation_files/figure-markdown_github/unnamed-chunk-7-1.png)
+![](Ln_estimation_files/figure-markdown_github/unnamed-chunk-8-1.png)
 
 ``` r
 # tree topology
@@ -190,7 +202,7 @@ tr$edge.length
 
     ## [1] 1.0000000 0.5740947 0.4259053 0.4259053
 
-## Node 5
+### Conditional likelihood: Node 5
 
 First we calculate Lc for node 5 with tips t3 and t2
 
@@ -209,7 +221,7 @@ print(L5)
     ##            [,1]       [,2]
     ## [1,] 0.03916016 0.03916016
 
-## Root
+### Conditional likelihood: the root
 
 Now we calculate root likelihood (node4)
 
@@ -232,7 +244,7 @@ print(Lr)
     ##             [,1]      [,2]
     ## [1,] 0.003549267 0.0356109
 
-#### 4. Calculating tree likelihood
+## Step 4. Calculating the tree likelihood
 
 ``` r
 L=sum(Lr*pi)
