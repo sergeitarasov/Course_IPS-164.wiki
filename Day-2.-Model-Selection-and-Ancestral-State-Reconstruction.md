@@ -1,31 +1,19 @@
-This tutorial offers two Exercises that demonstrate ancestral state
+This tutorial offers two exercises dealing with ancestral state
 reconstruction and model comparison.
 
-To run the exercise you need to have [R](https://www.r-project.org/) and
-[RStudio](https://www.rstudio.com/) preinstalled. Also, instal the
-required packages by running the following code from within Rstudio:
+Install the required R packages if needed.
 
 ``` r
 # install.packages(c("corHMM", "phytools")
 library("corHMM")
-```
-
-    ## Loading required package: ape
-
-    ## Loading required package: nloptr
-
-    ## Loading required package: GenSA
-
-``` r
 library("phytools")
 ```
-
-    ## Loading required package: maps
 
 # Exercise 1. Model Selection and Ancestral State Reconstruction
 
 **Aim:** Reconstruct *ancestral states* (ANS) of character evolution.
-Compare models using statistical modeling selection criteria (AIC).
+Compare models using statistical modeling selection criteria (e.g.,
+AIC).
 
 **Instruction:** 1. Simulate tree. 2. Simulate character evolution on
 the tree under `M0` (asymmetric model). 3. Fit two models to data (`M0`:
@@ -85,7 +73,7 @@ plot(hist)
 ## 3. Fit two models to data. Reconstruct ancestral states.
 
 For running inference one needs a tree, pre-specified parametrization of
-rate matrix, and data (=characyter). The inference returns rates of
+rate matrix, and data (=character). The inference returns rates of
 character evolution (Q) and character state probabilities at tree nodes.
 
 ## Inference using Symmetrical Model `M1`
@@ -113,25 +101,25 @@ Recon_Q.Sim <- rayDISC(hist, taxa, rate.mat=Q.Sym, node.states="marginal",
 
     ## State distribution in data:
     ## States:  1   2   
-    ## Counts:  155 45  
+    ## Counts:  145 55  
     ## Initializing... 
     ## Finished. Beginning thorough search... 
     ## Finished. Inferring ancestral states using marginal reconstruction.
 
 ``` r
 # infered rate matrix
-Recon_Q.Sim
+print(Recon_Q.Sim)
 ```
 
     ## 
     ## Fit
     ##       -lnL      AIC     AICc ntax
-    ##  -121.9046 245.8092 245.8294  200
+    ##  -123.8196 249.6391 249.6593  200
     ## 
     ## Rates
     ##            1          2
-    ## 1         NA 0.01489336
-    ## 2 0.01489336         NA
+    ## 1         NA 0.02786326
+    ## 2 0.02786326         NA
     ## 
     ## Arrived at a reliable solution
 
@@ -168,25 +156,25 @@ Recon_Q.Asim <- rayDISC(hist, taxa, rate.mat=Q.Asym, node.states="marginal",
 
     ## State distribution in data:
     ## States:  1   2   
-    ## Counts:  155 45  
+    ## Counts:  145 55  
     ## Initializing... 
     ## Finished. Beginning thorough search... 
     ## Finished. Inferring ancestral states using marginal reconstruction.
 
 ``` r
 # infered rate matrix
-Recon_Q.Asim
+print(Recon_Q.Asim)
 ```
 
     ## 
     ## Fit
-    ##       -lnL      AIC    AICc ntax
-    ##  -102.6756 209.3511 209.412  200
+    ##       -lnL      AIC     AICc ntax
+    ##  -109.9557 223.9113 223.9722  200
     ## 
     ## Rates
-    ##           1          2
-    ## 1        NA 0.04264674
-    ## 2 0.1461781         NA
+    ##          1          2
+    ## 1       NA 0.04481643
+    ## 2 0.118835         NA
     ## 
     ## Arrived at a reliable solution
 
@@ -201,59 +189,59 @@ plotRECON(tree, Recon_Q.Asim$states, piecolors=c('black', 'red'), title="1-rate 
 
 ``` r
 # this objects contain all necessary info
-Recon_Q.Sim
+print(Recon_Q.Sim)
 ```
 
     ## 
     ## Fit
     ##       -lnL      AIC     AICc ntax
-    ##  -121.9046 245.8092 245.8294  200
+    ##  -123.8196 249.6391 249.6593  200
     ## 
     ## Rates
     ##            1          2
-    ## 1         NA 0.01489336
-    ## 2 0.01489336         NA
+    ## 1         NA 0.02786326
+    ## 2 0.02786326         NA
     ## 
     ## Arrived at a reliable solution
 
 ``` r
-Recon_Q.Asim
+print(Recon_Q.Asim)
 ```
 
     ## 
     ## Fit
-    ##       -lnL      AIC    AICc ntax
-    ##  -102.6756 209.3511 209.412  200
+    ##       -lnL      AIC     AICc ntax
+    ##  -109.9557 223.9113 223.9722  200
     ## 
     ## Rates
-    ##           1          2
-    ## 1        NA 0.04264674
-    ## 2 0.1461781         NA
+    ##          1          2
+    ## 1       NA 0.04481643
+    ## 2 0.118835         NA
     ## 
     ## Arrived at a reliable solution
 
 ``` r
 # AIC is here
-Recon_Q.Sim$AIC
+print(Recon_Q.Sim$AIC)
 ```
 
-    ## [1] 245.8092
+    ## [1] 249.6391
 
 ``` r
 # delta AIC
-Recon_Q.Sim$AIC-Recon_Q.Asim$AIC
+print(Recon_Q.Sim$AIC-Recon_Q.Asim$AIC)
 ```
 
-    ## [1] 36.45806
+    ## [1] 25.7278
 
-## Ex. 1: Answer the Questions
+## Answer the Questions:
 
 1.  Which model performs better, `M0` or `M1`?
 2.  Does model choice affect the reconstructed state probabilities? How
     we can assess it?
 3.  Run the same simulations with varying number of tips, for example,
-    pbtree(n=10, …), pbtree(n=500, …), …. How does number of data points
-    affect inference?
+    pbtree(n=10, …), pbtree(n=500, …), etc. How does number of data
+    points affect the inference?
 
 ------------------------------------------------------------------------
 
@@ -266,9 +254,9 @@ the tree under the correlated model `M0`. 3. Fit two models to data
 (`M0`: correlated and `M1`: uncorrelated). 4. Compare models using AIC.
 
 For this exercise you need to source some precooked functions from the
-file `SMM_functions.R`; they are used for constructing amalgamated reate
+file `SMM_functions.R`; they are used for constructing amalgamated rate
 matrices. Copy this file from GitHub ([this
-link](https://github.com/sergeitarasov/ForBio-Course_2021/tree/main/R/Ex_1-2))
+link](https://github.com/sergeitarasov/Course_IPS-164/tree/main/Day_2-Ancestral_Recon)
 to you working directory and execute the code below.
 
 ``` r
@@ -407,7 +395,7 @@ out.equal <- rayDISC(sim.h, taxa, rate.mat=M.equal, node.states="marginal", mode
 
     ## State distribution in data:
     ## States:  1   2   3   4   
-    ## Counts:  22  23  37  18  
+    ## Counts:  21  21  44  14  
     ## Initializing... 
     ## Finished. Beginning thorough search... 
     ## Finished. Inferring ancestral states using marginal reconstruction.
@@ -419,7 +407,7 @@ out.corr <- rayDISC(sim.h, taxa, rate.mat=M.corr, node.states="marginal", model=
 
     ## State distribution in data:
     ## States:  1   2   3   4   
-    ## Counts:  22  23  37  18  
+    ## Counts:  21  21  44  14  
     ## Initializing... 
     ## Finished. Beginning thorough search... 
     ## Finished. Inferring ancestral states using marginal reconstruction.
@@ -428,40 +416,40 @@ out.corr <- rayDISC(sim.h, taxa, rate.mat=M.corr, node.states="marginal", model=
 
 ``` r
 # our results
-out.equal
+print(out.equal)
 ```
 
     ## 
     ## Fit
-    ##      -lnL      AIC     AICc ntax
-    ##  -138.238 278.4759 278.5167  100
+    ##       -lnL      AIC     AICc ntax
+    ##  -138.6294 279.2589 279.2997  100
     ## 
     ## Rates
     ##          1        2        3        4
-    ## 1       NA 1.203671 1.203671       NA
-    ## 2 1.203671       NA       NA 1.203671
-    ## 3 1.203671       NA       NA 1.203671
-    ## 4       NA 1.203671 1.203671       NA
+    ## 1       NA 51.88163 51.88163       NA
+    ## 2 51.88163       NA       NA 51.88163
+    ## 3 51.88163       NA       NA 51.88163
+    ## 4       NA 51.88163 51.88163       NA
     ## 
     ## Arrived at a reliable solution 
     ## 
     ## There were differences between the tree and matrix; see message.data and/or message.tree attribute of this rayDISC object for details.
 
 ``` r
-out.corr 
+print(out.corr)
 ```
 
     ## 
     ## Fit
-    ##       -lnL      AIC     AICc ntax
-    ##  -136.6738 277.3476 277.4713  100
+    ##      -lnL     AIC     AICc ntax
+    ##  -134.977 273.954 274.0777  100
     ## 
     ## Rates
-    ##          1        2        3         4
-    ## 1       NA 1.275617 1.275617        NA
-    ## 2 1.275617       NA       NA 0.8158796
-    ## 3 1.275617       NA       NA 0.8158796
-    ## 4       NA 1.275617 1.275617        NA
+    ##          1        2        3        4
+    ## 1       NA 93.14439 93.14439       NA
+    ## 2 93.14439       NA       NA 45.48767
+    ## 3 93.14439       NA       NA 45.48767
+    ## 4       NA 93.14439 93.14439       NA
     ## 
     ## Arrived at a reliable solution 
     ## 
@@ -469,15 +457,15 @@ out.corr
 
 ``` r
 # delta AIC
-out.equal$AIC-out.corr$AIC
+print(out.equal$AIC-out.corr$AIC)
 ```
 
-    ## [1] 1.128299
+    ## [1] 5.304862
 
-## Ex. 2: Answer the Questions
+## Answer the Questions:
 
-1.  Which model is suggested by AIC: the uncorrelated or correlated one?
-2.  What are the differences inn Q between correlated and uncorrelated
-    models?
+1.  Which model is favored by AIC: the uncorrelated or correlated one?
+2.  What are the differences between the correlated and uncorrelated
+    models? Hint, compare the structure of Q matrix.
 3.  Do you know any real life cases where evolution of discrete traits
     might be correlated?
