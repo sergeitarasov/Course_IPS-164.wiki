@@ -1,16 +1,17 @@
+In this exercise we are coding Felsentein’s pruning algorithm for a
+fixed tree. It calculates likelihood of a tree given: (1) tree, (2) rate
+matrix with specified parameters, and (3) specified initial vector of
+probabilities at tree root. We will make it working for a 3-taxon tree.
+Next you will need to make it work for tree with five taxa.
+
+Install the following packages if you do not have them.
+
 ``` r
-# install packages if you do not have them
 library(ape)
 library(phytools)
 library (expm)
 set.seed(100)
 ```
-
-In this excercise we are coding Felsentein’s pruning algorithm for a
-fixed tree. It calculates likelihood of a tree given: (1) tree, (2) rate
-matrix with specified parameters, and (3) specified initial vector of
-probabilities at tree root. We will make it working for a 3-taxon tree.
-Next you will need to make it work for tree with five taxa.
 
 Let’s read the precooked tree.
 
@@ -71,24 +72,24 @@ The general steps of the algorithm are as follows:
     -   At each node get the lengths for the descending left and right
         branches (*b*<sub>*l*</sub> and *b*<sub>*r*</sub>).
     -   At each node get the descending conditional probabilities (or
-        the tip probabilities). We denote them by *L*<sub>*l*</sub>,
-        *L*<sub>*r*</sub> as left and right conditional probabilities
-        respectively. Both are column vectors in this notation.
+        the tip probabilities). We denote them by *L*<sub>*l*</sub> and
+        *L*<sub>*r*</sub> as the left and right conditional
+        probabilities respectively. Both are column vectors in this
+        notation.
     -   The conditional likelihood at a node is:
         *L*<sub>*c*</sub> = *e*<sup>*Q* × *b*<sub>*l*</sub></sup>*L*<sub>*l*</sub> \* *e*<sup>*Q* × *b*<sub>*r*</sub></sup>*L*<sub>*r*</sub>.
     -   Since R does not have inbuilt functionality for column vectors,
-        we treat *L*<sub>*l*</sub>, *L*<sub>*r*</sub> as row vectors
+        we treat *L*<sub>*l*</sub> and *L*<sub>*r*</sub> as row vectors
         through the following conversion that uses matrix transpose
-        (denotes as <sup>**T**</sup>):
+        (denoted as <sup>**T**</sup>):
         *e*<sup>*Q* × *b*<sub>*l*</sub></sup>*L*<sub>*l*</sub> = *L*<sub>*l*</sub>(*e*<sup>*Q* × *b*<sub>*l*</sub></sup>)<sup>**T**</sup>.
-        The same holds for *L*<sub>*r*</sub>.
     -   So, the conditional likelihood at a node is:
         *L*<sub>*c*</sub> = *L*<sub>*l*</sub>(*e*<sup>*Q* × *b*<sub>*l*</sub></sup>)<sup>**T**</sup> \* *L*<sub>*r*</sub>(*e*<sup>*Q* × *b*<sub>*r*</sub></sup>)<sup>**T**</sup>.
-4.  Upon reaching root, the tree likelihood is
-    *L* = *s**u**m*(*L*<sub>*c*</sub>*π*). It is a weighted sum the
-    conditinal likelihoods weighted by the initial vector at the root.
+4.  Upon reaching the root, the tree likelihood is
+    *L* = *s**u**m*(*L*<sub>*c*</sub>*π*). It is a sum of the
+    conditional likelihoods weighted by the initial vector at the root.
 
-# Example of the Felsentein’s pruning algorithm
+# Calculating Likelihood on the three-taxon tree
 
 ## Step 1. Initializing Q and pi
 
@@ -229,3 +230,87 @@ print(log(L))
 ```
 
     ## [1] -3.933242
+
+# Combine everything altogether
+
+We will make a function that take a rate as a paramener and returns
+log-likelihood
+
+``` r
+my_Ln <- function(tr, q){
+  
+  Q <- matrix(
+    c(
+      -q, q,
+      q, -q
+    ), 2,2, byrow = T)
+  
+  pi=c(0.5, 0.5)
+  #print(Q)
+  #print(pi)
+  
+  data.probs <- matrix(c(
+    0,1,
+    1,0,
+    0,1
+  ), 3,2,byrow=T
+  )
+  rownames(data.probs) <- c('t1', 't2', 't3')
+  
+  # Lcond at Node 5
+  brs=which(tr$edge[,1]==5)
+  br.len=tr$edge.length[brs]
+  L5=data.probs[3,] %*% t(expm(Q*br.len[1]))*(data.probs[2,]%*%t(expm(Q*br.len[2])))
+  
+  # Lcond at the root
+  brs=which(tr$edge[,1]==4)
+  br.len=tr$edge.length[brs]
+  Lr=(data.probs[1,]%*%t(expm(Q*br.len[1])))*(L5 %*% t(expm(Q*br.len[2])))
+  
+  # tree Ln
+  L=sum(Lr*pi)
+  return(log(L))
+}
+```
+
+Now let’s test different values of the rate parameter.
+
+``` r
+my_Ln(tr=tr, q=0.1)
+```
+
+    ## [1] -3.933242
+
+``` r
+rates=seq(0, 10, 0.1)
+like=c()
+for (i in rates){
+  like=c(like, my_Ln(tr=tr, q=i))
+}
+
+max(like)
+```
+
+    ## [1] -2.079442
+
+``` r
+plot(rates, like, type='l')
+```
+
+![](Ln_estimation_files/figure-markdown_github/unnamed-chunk-13-1.png)
+
+# Exercise: Calculate the likelihood for a tree with 5 taxa
+
+Now create the Felsentein’s pruning algorithm for this tree with 5 taxa
+given below.
+
+``` r
+tr <- read.tree("5_taxon.tree")
+# now plot
+plot(tr)
+nodelabels() # blue
+edgelabels() # green
+tiplabels()  # yellow
+```
+
+![](Ln_estimation_files/figure-markdown_github/unnamed-chunk-14-1.png)
