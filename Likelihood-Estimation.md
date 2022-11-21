@@ -4,28 +4,7 @@
 # install packages if you do not have them
 library(ape)
 library(phytools)
-```
-
-    ## Loading required package: maps
-
-``` r
 library (expm)
-```
-
-    ## Loading required package: Matrix
-
-    ## 
-    ## Attaching package: 'expm'
-
-    ## The following object is masked from 'package:Matrix':
-    ## 
-    ##     expm
-
-    ## The following object is masked from 'package:ape':
-    ## 
-    ##     balance
-
-``` r
 set.seed(100)
 ```
 
@@ -125,7 +104,7 @@ Q <- matrix(
     ), 2,2, byrow = T)
 
 pi=c(0.5, 0.5)
-Q
+print(Q)
 ```
 
     ##      [,1] [,2]
@@ -133,7 +112,7 @@ Q
     ## [2,]  0.1 -0.1
 
 ``` r
-pi
+print(pi)
 ```
 
     ## [1] 0.5 0.5
@@ -158,12 +137,6 @@ print(data)
     ##  2  1  2
 
 ``` r
-cat("----\n")
-```
-
-    ## ----
-
-``` r
 print(data.probs)
 ```
 
@@ -186,7 +159,7 @@ tiplabels()
 
 ``` r
 # tree topology
-tr$edge
+print(tr$edge)
 ```
 
     ##      [,1] [,2]
@@ -197,7 +170,7 @@ tr$edge
 
 ``` r
 # branch lengths
-tr$edge.length
+print(tr$edge.length)
 ```
 
     ## [1] 1.0000000 0.5740947 0.4259053 0.4259053
@@ -260,7 +233,3 @@ print(log(L))
 ```
 
     ## [1] -3.933242
-
-``` r
-#tr<-pbtree(n=3, scale=1, b=1, d=0)
-```
