@@ -24,7 +24,7 @@ edgelabels() # green
 tiplabels()  # yellow
 ```
 
-![](Ln_estimation_files/figure-markdown_github/unnamed-chunk-3-1.png)
+![https://github.com/sergeitarasov/Course_IPS-164/blob/main/Ex_1-Likelihood_on_tree/tree-3taxa.png](Ln_estimation_files/figure-markdown_github/unnamed-chunk-3-1.png)
 
 Let’s imagine that our taxa at tips (t1, t2, t3) have the following
 character states (we use a binary character)
