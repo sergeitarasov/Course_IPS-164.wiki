@@ -403,7 +403,7 @@ print(logL)
 #-----
 ```
 
-# Exercise 2: Calculate Maximum Likelihood for many characters using the tree with 5 taxa
+# Exercise 2: Calculate Maximum Likelihood for multiple characters using the tree with 5 taxa
 
 Create an algorithm for the aforementioned tree with 5 taxa but custom
 number of characters. This algorithm should search through the parameter
