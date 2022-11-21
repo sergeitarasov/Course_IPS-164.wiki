@@ -1,5 +1,3 @@
-# Excrcise 1: Calculate the tree likelihood
-
 ``` r
 # install packages if you do not have them
 library(ape)
@@ -8,15 +6,13 @@ library (expm)
 set.seed(100)
 ```
 
-Try coding your own Likelihood algorithm that calculates likelihood of a
-state pattern given: (1) tree, (2) rate matrix with specified
-parameters, and (3) specified initial vector of probabilities at tree
-root. Make this algorithm working for a 3-taxon tree. Your toy algorithm
-should work like the Felsentein’s pruning algorithm from today’s
-lecture. Use binary characters for brevity.
+In this excercise we are coding Felsentein’s pruning algorithm for a
+fixed tree. It calculates likelihood of a tree given: (1) tree, (2) rate
+matrix with specified parameters, and (3) specified initial vector of
+probabilities at tree root. We will make it working for a 3-taxon tree.
+Next you will need to make it work for tree with five taxa.
 
-Before, coding the Ln algorithm, simulate a tree and note the main data
-structures that store the tree topology and branch lengths
+Let’s read the precooked tree.
 
 ``` r
 tr <- read.tree("3_taxon.tree")
@@ -42,7 +38,7 @@ data
     ##  2  1  2
 
 You will need these data objects for constructing your algorithm
-*tr$edge*, *tr$edge.length*
+*tr$edge*, *tr$edge.length*.
 
 ``` r
 # tree topology
@@ -64,7 +60,7 @@ tr$edge.length
 
 # Felsentein’s pruning algorithm
 
-See the slides for Felsentein’s pruning algorithm.
+See the slides describing the Felsentein’s pruning algorithm.
 
 The general steps of the algorithm are as follows:
 
@@ -120,7 +116,7 @@ print(pi)
 ## Step 2. Recoding data at tips as probabilities
 
 We represent the tip probability vectors as matrix where each row is an
-obervation at the tip
+observation at the tip.
 
 ``` r
 data.probs <- matrix(c(
@@ -177,7 +173,7 @@ print(tr$edge.length)
 
 ### Conditional likelihood: Node 5
 
-First we calculate Lc for node 5 with tips t3 and t2
+First we calculate Lc for the node 5 with tips t3 and t2.
 
 ``` r
 # get ids of two branches node5 -> t3 and node5 -> t2 in tr$edge object (they are 3 and 2)
@@ -196,7 +192,7 @@ print(L5)
 
 ### Conditional likelihood: the root
 
-Now we calculate root likelihood (node4)
+Now we calculate the root likelihood (node4).
 
 ``` r
 # get ids of two branches node4 -> t1 and node4 -> node5 
