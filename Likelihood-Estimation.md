@@ -60,6 +60,8 @@ tr$edge.length
 
 # Felsentein’s pruning algorithm
 
+*e*<sup>*Q* × *b*<sub>*l*</sub></sup> × *L*<sub>*l*</sub> = *L*<sub>*l*</sub>(*e*<sup>*Q**b*<sub>*l*</sub></sup>)<sup>**T**</sup>
+
 See the slides describing the Felsentein’s pruning algorithm.
 
 The general steps of the algorithm are as follows:
