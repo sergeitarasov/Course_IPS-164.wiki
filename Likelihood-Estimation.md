@@ -311,6 +311,10 @@ plot(tr)
 nodelabels() # blue
 edgelabels() # green
 tiplabels()  # yellow
+
+data <- c(1,1,2,2, 1)
+names(data) <- c('t1', 't2', 't3', "t4", "t5")
+data
 ```
 
 ![](Ln_estimation_files/figure-markdown_github/unnamed-chunk-14-1.png)
