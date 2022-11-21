@@ -60,8 +60,6 @@ tr$edge.length
 
 # Felsentein’s pruning algorithm
 
-*e*<sup>*Q* × *b*<sub>*l*</sub></sup> × *L*<sub>*l*</sub> = *L*<sub>*l*</sub>(*e*<sup>*Q**b*<sub>*l*</sub></sup>)<sup>**T**</sup>
-
 See the slides describing the Felsentein’s pruning algorithm.
 
 The general steps of the algorithm are as follows:
@@ -77,15 +75,15 @@ The general steps of the algorithm are as follows:
         *L*<sub>*r*</sub> as left and right conditional probabilities
         respectively. Both are column vectors in this notation.
     -   The conditional likelihood at a node is:
-        *L*<sub>*c*</sub> = *e*<sup>*Q**b*<sub>*l*</sub></sup>*L*<sub>*l*</sub> \* *e*<sup>*Q**b*<sub>*r*</sub></sup>*L*<sub>*r*</sub>.
+        *L*<sub>*c*</sub> = *e*<sup>*Q* × *b*<sub>*l*</sub></sup>*L*<sub>*l*</sub> \* *e*<sup>*Q* × *b*<sub>*r*</sub></sup>*L*<sub>*r*</sub>.
     -   Since R does not have inbuilt functionality for column vectors,
         we treat *L*<sub>*l*</sub>, *L*<sub>*r*</sub> as row vectors
         through the following conversion that uses matrix transpose
         (denotes as <sup>**T**</sup>):
-        *e*<sup>*Q**b*<sub>*l*</sub></sup>*L*<sub>*l*</sub> = *L*<sub>*l*</sub>(*e*<sup>*Q**b*<sub>*l*</sub></sup>)<sup>**T**</sup>.
+        *e*<sup>*Q* × *b*<sub>*l*</sub></sup>*L*<sub>*l*</sub> = *L*<sub>*l*</sub>(*e*<sup>*Q* × *b*<sub>*l*</sub></sup>)<sup>**T**</sup>.
         The same holds for *L*<sub>*r*</sub>.
     -   So, the conditional likelihood at a node is:
-        *L*<sub>*c*</sub> = *L*<sub>*l*</sub>(*e*<sup>*Q**b*<sub>*l*</sub></sup>)<sup>**T**</sup> \* *L*<sub>*r*</sub>(*e*<sup>*Q**b*<sub>*r*</sub></sup>)<sup>**T**</sup>.
+        *L*<sub>*c*</sub> = *L*<sub>*l*</sub>(*e*<sup>*Q* × *b*<sub>*l*</sub></sup>)<sup>**T**</sup> \* *L*<sub>*r*</sub>(*e*<sup>*Q* × *b*<sub>*r*</sub></sup>)<sup>**T**</sup>.
 4.  Upon reaching root, the tree likelihood is
     *L* = *s**u**m*(*L*<sub>*c*</sub>*π*). It is a weighted sum the
     conditinal likelihoods weighted by the initial vector at the root.
