@@ -89,9 +89,9 @@ The general steps of the algorithm are as follows:
     *L* = *s**u**m*(*L*<sub>*c*</sub>*π*). It is a sum of the
     conditional likelihoods weighted by the initial vector at the root.
 
-# Calculating Likelihood on the three-taxon tree
+## Calculating Likelihood on the three-taxon tree
 
-## Step 1. Initializing Q and pi
+### Step 1. Initializing Q and pi
 
 ``` r
 Q <- matrix(
@@ -114,7 +114,7 @@ print(pi)
 
     ## [1] 0.5 0.5
 
-## Step 2. Recoding data at tips as probabilities
+### Step 2. Recoding data at tips as probabilities
 
 We represent the tip probability vectors as matrix where each row is an
 observation at the tip.
@@ -142,7 +142,7 @@ print(data.probs)
     ## t2    1    0
     ## t3    0    1
 
-## Step 3. Calculating conditional likelihoods
+### Step 3. Calculating conditional likelihoods
 
 ``` r
 # Let's plot a tree to see its structure that is encoded on the objects tr$edge and tr$edge.length
@@ -172,7 +172,7 @@ print(tr$edge.length)
 
     ## [1] 1.0000000 0.5740947 0.4259053 0.4259053
 
-### Conditional likelihood: Node 5
+#### Conditional likelihood: Node 5
 
 First we calculate Lc for the node 5 with tips t3 and t2.
 
@@ -191,7 +191,7 @@ print(L5)
     ##            [,1]       [,2]
     ## [1,] 0.03916016 0.03916016
 
-### Conditional likelihood: the root
+#### Conditional likelihood: the root
 
 Now we calculate the root likelihood (node4).
 
@@ -214,7 +214,7 @@ print(Lr)
     ##             [,1]      [,2]
     ## [1,] 0.003549267 0.0356109
 
-## Step 4. Calculating the tree likelihood
+### Step 4. Calculating the tree likelihood
 
 ``` r
 L=sum(Lr*pi)
@@ -231,7 +231,7 @@ print(log(L))
 
     ## [1] -3.933242
 
-# Combine everything altogether
+## Combine everything altogether
 
 We will make a function that take a rate as a paramener and returns
 log-likelihood
@@ -299,10 +299,10 @@ plot(rates, like, type='l')
 
 ![](Ln_estimation_files/figure-markdown_github/unnamed-chunk-13-1.png)
 
-# Exercise: Calculate the likelihood for a tree with 5 taxa
+# Exercise 1: Calculate the likelihood for a tree with 5 taxa
 
-Now create the Felsentein’s pruning algorithm for this tree with 5 taxa
-given below.
+Code the Felsentein’s pruning algorithm for the tree with 5 taxa given
+below.
 
 ``` r
 tr <- read.tree("5_taxon.tree")
@@ -311,10 +311,286 @@ plot(tr)
 nodelabels() # blue
 edgelabels() # green
 tiplabels()  # yellow
-
-data <- c(1,1,2,2, 1)
-names(data) <- c('t1', 't2', 't3', "t4", "t5")
-data
 ```
 
 ![](Ln_estimation_files/figure-markdown_github/unnamed-chunk-14-1.png)
+
+``` r
+# data
+data <- c(1,1,2,2, 1)
+names(data) <- c('t1', 't2', 't3', "t4", "t5")
+print(data)
+```
+
+    ## t1 t2 t3 t4 t5 
+    ##  1  1  2  2  1
+
+## Answer to the Exercise 1
+
+``` r
+# tree
+tr <- read.tree("5_taxon.tree")
+# data
+data <- c(1,1,2,2, 1)
+names(data) <- c('t1', 't2', 't3', "t4", "t5")
+
+# rate matrix and pi
+Q <- matrix(
+  c(
+    -0.1, 0.1,
+     0.1, -0.1
+  ), 2,2, byrow = T)
+
+pi=c(0.5, 0.5)
+
+# Recode data
+data.probs <- matrix(c(
+  1,0,
+  1,0,
+  0,1,
+  0,1,
+  1,0
+), 5,2, byrow=T)
+
+rownames(data.probs) <-  c('t1', 't2', 't3', "t4", "t5")
+data.probs
+```
+
+    ##    [,1] [,2]
+    ## t1    1    0
+    ## t2    1    0
+    ## t3    0    1
+    ## t4    0    1
+    ## t5    1    0
+
+``` r
+# the Felsentein's pruning algorithm
+
+#----- Node 9
+brs=which(tr$edge[,1]==9)
+br.len=tr$edge.length[brs]
+L9=data.probs["t2",] %*% t(expm(Q*br.len[1]))*(data.probs["t3",]%*%t(expm(Q*br.len[2])))
+#-----
+
+#----- Node 8
+brs=which(tr$edge[,1]==8)
+br.len=tr$edge.length[brs]
+L8=data.probs["t4",] %*% t(expm(Q*br.len[1]))*(data.probs["t5",]%*%t(expm(Q*br.len[2])))
+#-----
+
+#----- Node 7
+brs=which(tr$edge[,1]==7)
+br.len=tr$edge.length[brs]
+L7=L8 %*% t(expm(Q*br.len[1]))*(L9 %*% t(expm(Q*br.len[2])))
+#-----
+
+
+#----- Node 6, Root
+brs=which(tr$edge[,1]==6)
+br.len=tr$edge.length[brs]
+L6=data.probs["t1",] %*% t(expm(Q*br.len[1]))*(L7 %*% t(expm(Q*br.len[2])))
+#-----
+
+#----- Total likelihood at the root
+L=sum(L6*pi)
+logL=log(L)
+print(logL)
+```
+
+    ## [1] -8.644847
+
+``` r
+#-----
+```
+
+# Exercise 2: Calculate Maximum Likelihood for many characters using the tree with 5 taxa
+
+Create an algorithm for the aforementioned tree with 5 taxa but custom
+number of characters. This algorithm should search through the parameter
+space to find the Maximum Likelihood estimate of the rate parameter.
+
+## Answer to the Exercise 2
+
+First, let’ create a function that takes states at tips and recodes them
+as probability vectors.
+
+``` r
+to_probs <- function(tips){
+  data.probs <- matrix(0, 5,2,byrow=T)
+  for (i in 1:length(tips)){
+    data.probs[i, tips[i]] <- 1
+  }
+  return(data.probs)
+}
+
+tips <- c(1,1,2,2,1)
+to_probs(tips)
+```
+
+    ##      [,1] [,2]
+    ## [1,]    1    0
+    ## [2,]    1    0
+    ## [3,]    0    1
+    ## [4,]    0    1
+    ## [5,]    1    0
+
+Not let’s create a function that calculates likelihood by taking 1) a
+specified value of the rate parameter; and 2) a set of characters. This
+function calculates likelihood for each individual character as above.
+The likelihood for the set of characters (= alignment) is the product of
+the individual likelihoods if they are expressed as probabilities, or
+the sum of the likelihoods if they are expressed in log units. We choose
+the latter.
+
+``` r
+my_Ln2 <- function(tr, q, data){
+  #--- make Q
+  Q <- matrix(
+    c(
+      -q, q,
+      q, -q
+    ), 2,2, byrow = T)
+  
+  pi=c(0.5, 0.5)
+  #-----
+  
+  chars.logL <- c()
+  for (char.id in 1:length(data)){
+    char <- as.numeric(data[[char.id]])
+    data.probs <- to_probs(char)
+    row.names(data.probs) <-  c("t1",  "t2",  "t3",  "t4",  "t5" )
+    
+    #----- Node 9
+    brs=which(tr$edge[,1]==9)
+    br.len=tr$edge.length[brs]
+    L9=data.probs["t2",] %*% t(expm(Q*br.len[1]))*(data.probs["t3",]%*%t(expm(Q*br.len[2])))
+    #-----
+    
+    #----- Node 8
+    brs=which(tr$edge[,1]==8)
+    br.len=tr$edge.length[brs]
+    L8=data.probs["t4",] %*% t(expm(Q*br.len[1]))*(data.probs["t5",]%*%t(expm(Q*br.len[2])))
+    #-----
+    
+    #----- Node 7
+    brs=which(tr$edge[,1]==7)
+    br.len=tr$edge.length[brs]
+    L7=L8 %*% t(expm(Q*br.len[1]))*(L9 %*% t(expm(Q*br.len[2])))
+    #-----
+    
+    
+    #----- Node 6, Root
+    brs=which(tr$edge[,1]==6)
+    br.len=tr$edge.length[brs]
+    L6=data.probs["t1",] %*% t(expm(Q*br.len[1]))*(L7 %*% t(expm(Q*br.len[2])))
+    #-----
+    
+    #----- Total likelihood at the root
+    L=sum(L6*pi)
+    logL=log(L)
+    #-----
+    chars.logL <- c(chars.logL, logL)
+  }
+  # total likelihood over all characters
+  return(sum(chars.logL))
+}
+```
+
+Now let’s simulate evolution of 300 characters on our tree.
+
+``` r
+tr <- read.tree("5_taxon.tree")
+
+Q <- matrix(
+  c(
+    -1.8, 1.8,
+    1.8, -1.8
+  ), 2,2, byrow = T)
+
+hist <- sim.history(tr, Q, nsim=300)
+```
+
+    ## Done simulation(s).
+
+``` r
+# uncomment if you want to plot characters
+#plot(hist)
+```
+
+Let’s extract the simulated data
+
+``` r
+order <- order(names(hist[[2]]$states))
+data <- lapply(hist, function(x) x$states[order])
+# our data are stored as a list
+head(data)
+```
+
+    ## [[1]]
+    ##  t1  t2  t3  t4  t5 
+    ## "2" "2" "2" "1" "2" 
+    ## 
+    ## [[2]]
+    ##  t1  t2  t3  t4  t5 
+    ## "1" "2" "1" "1" "1" 
+    ## 
+    ## [[3]]
+    ##  t1  t2  t3  t4  t5 
+    ## "2" "2" "2" "1" "1" 
+    ## 
+    ## [[4]]
+    ##  t1  t2  t3  t4  t5 
+    ## "2" "1" "1" "1" "1" 
+    ## 
+    ## [[5]]
+    ##  t1  t2  t3  t4  t5 
+    ## "2" "1" "1" "2" "1" 
+    ## 
+    ## [[6]]
+    ##  t1  t2  t3  t4  t5 
+    ## "1" "2" "1" "2" "2"
+
+``` r
+my.chars <- matrix(unlist(data), 5, 300)
+row.names(my.chars) <-  c("t1",  "t2",  "t3",  "t4",  "t5" )
+# print first 10 characters for 5 taxa
+print(my.chars[,1:10])
+```
+
+    ##    [,1] [,2] [,3] [,4] [,5] [,6] [,7] [,8] [,9] [,10]
+    ## t1 "2"  "1"  "2"  "2"  "2"  "1"  "1"  "1"  "1"  "1"  
+    ## t2 "2"  "2"  "2"  "1"  "1"  "2"  "2"  "1"  "2"  "2"  
+    ## t3 "2"  "1"  "2"  "1"  "1"  "1"  "2"  "1"  "1"  "1"  
+    ## t4 "1"  "1"  "1"  "1"  "2"  "2"  "1"  "1"  "1"  "1"  
+    ## t5 "2"  "1"  "1"  "1"  "1"  "2"  "1"  "1"  "1"  "2"
+
+Now, we calculate the likelihoods for a range of the rate values and
+select the maximum Ln estimate.
+
+``` r
+# the range of the rate values
+rates=seq(0, 6, 0.1)
+like=c()
+for (i in rates){
+  like=c(like, my_Ln2(tr, q=i, data))
+}
+
+# plot
+plot(rates, like, type='l')
+```
+
+![](Ln_estimation_files/figure-markdown_github/unnamed-chunk-20-1.png)
+
+``` r
+plot(rates[10:60], like[10:60], type='l')
+```
+
+![](Ln_estimation_files/figure-markdown_github/unnamed-chunk-20-2.png)
+
+``` r
+# maximum likelihood estimate
+M.Ln <- rates[which(like==max(like))]
+print(M.Ln)
+```
+
+    ## [1] 1.8
