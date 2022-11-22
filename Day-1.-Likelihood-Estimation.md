@@ -24,7 +24,7 @@ edgelabels() # green
 tiplabels()  # yellow
 ```
 
-![Tree](https://github.com/sergeitarasov/Course_IPS-164/blob/main/Ex_1-Likelihood_on_tree/tree-3taxa.png)
+![Tree](https://github.com/sergeitarasov/Course_IPS-164/blob/main/Day_1-Likelihood_on_tree/tree-3taxa.png)
 
 Let’s imagine that our taxa at tips (t1, t2, t3) have the following
 character states (we use a binary character)
