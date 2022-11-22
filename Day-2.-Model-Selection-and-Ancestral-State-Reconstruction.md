@@ -33,7 +33,7 @@ plot(tree)
 
 ## 2. Simulate character evolution on the tree under asymmetric model.
 
-For simulation character evolution you need a tree and rate matrix Q.
+For simulating character evolution you need a tree and rate matrix Q.
 
 ``` r
 # make rate matrix Q
@@ -72,9 +72,10 @@ plot(hist)
 
 ## 3. Fit two models to data. Reconstruct ancestral states.
 
-For running inference one needs a tree, pre-specified parametrization of
-rate matrix, and data (=character). The inference returns rates of
-character evolution (Q) and character state probabilities at tree nodes.
+For running ML inference one needs a tree, pre-specified parametrization
+of the rate matrix, and data (=character). The inference returns rates
+of character evolution (Q) and character state probabilities at tree
+nodes.
 
 ## Inference using Symmetrical Model `M1`
 
@@ -101,7 +102,7 @@ Recon_Q.Sim <- rayDISC(hist, taxa, rate.mat=Q.Sym, node.states="marginal",
 
     ## State distribution in data:
     ## States:  1   2   
-    ## Counts:  145 55  
+    ## Counts:  158 42  
     ## Initializing... 
     ## Finished. Beginning thorough search... 
     ## Finished. Inferring ancestral states using marginal reconstruction.
@@ -113,13 +114,13 @@ print(Recon_Q.Sim)
 
     ## 
     ## Fit
-    ##       -lnL      AIC     AICc ntax
-    ##  -123.8196 249.6391 249.6593  200
+    ##      -lnL    AIC     AICc ntax
+    ##  -127.715 257.43 257.4502  200
     ## 
     ## Rates
     ##            1          2
-    ## 1         NA 0.02786326
-    ## 2 0.02786326         NA
+    ## 1         NA 0.01091299
+    ## 2 0.01091299         NA
     ## 
     ## Arrived at a reliable solution
 
@@ -156,7 +157,7 @@ Recon_Q.Asim <- rayDISC(hist, taxa, rate.mat=Q.Asym, node.states="marginal",
 
     ## State distribution in data:
     ## States:  1   2   
-    ## Counts:  145 55  
+    ## Counts:  158 42  
     ## Initializing... 
     ## Finished. Beginning thorough search... 
     ## Finished. Inferring ancestral states using marginal reconstruction.
@@ -169,12 +170,12 @@ print(Recon_Q.Asim)
     ## 
     ## Fit
     ##       -lnL      AIC     AICc ntax
-    ##  -109.9557 223.9113 223.9722  200
+    ##  -101.9104 207.8208 207.8817  200
     ## 
     ## Rates
-    ##          1          2
-    ## 1       NA 0.04481643
-    ## 2 0.118835         NA
+    ##           1          2
+    ## 1        NA 0.05231246
+    ## 2 0.2076982         NA
     ## 
     ## Arrived at a reliable solution
 
@@ -194,13 +195,13 @@ print(Recon_Q.Sim)
 
     ## 
     ## Fit
-    ##       -lnL      AIC     AICc ntax
-    ##  -123.8196 249.6391 249.6593  200
+    ##      -lnL    AIC     AICc ntax
+    ##  -127.715 257.43 257.4502  200
     ## 
     ## Rates
     ##            1          2
-    ## 1         NA 0.02786326
-    ## 2 0.02786326         NA
+    ## 1         NA 0.01091299
+    ## 2 0.01091299         NA
     ## 
     ## Arrived at a reliable solution
 
@@ -211,12 +212,12 @@ print(Recon_Q.Asim)
     ## 
     ## Fit
     ##       -lnL      AIC     AICc ntax
-    ##  -109.9557 223.9113 223.9722  200
+    ##  -101.9104 207.8208 207.8817  200
     ## 
     ## Rates
-    ##          1          2
-    ## 1       NA 0.04481643
-    ## 2 0.118835         NA
+    ##           1          2
+    ## 1        NA 0.05231246
+    ## 2 0.2076982         NA
     ## 
     ## Arrived at a reliable solution
 
@@ -225,14 +226,14 @@ print(Recon_Q.Asim)
 print(Recon_Q.Sim$AIC)
 ```
 
-    ## [1] 249.6391
+    ## [1] 257.43
 
 ``` r
 # delta AIC
 print(Recon_Q.Sim$AIC-Recon_Q.Asim$AIC)
 ```
 
-    ## [1] 25.7278
+    ## [1] 49.60921
 
 ## Answer the Questions:
 
@@ -395,7 +396,7 @@ out.equal <- rayDISC(sim.h, taxa, rate.mat=M.equal, node.states="marginal", mode
 
     ## State distribution in data:
     ## States:  1   2   3   4   
-    ## Counts:  21  21  44  14  
+    ## Counts:  19  18  48  15  
     ## Initializing... 
     ## Finished. Beginning thorough search... 
     ## Finished. Inferring ancestral states using marginal reconstruction.
@@ -407,7 +408,7 @@ out.corr <- rayDISC(sim.h, taxa, rate.mat=M.corr, node.states="marginal", model=
 
     ## State distribution in data:
     ## States:  1   2   3   4   
-    ## Counts:  21  21  44  14  
+    ## Counts:  19  18  48  15  
     ## Initializing... 
     ## Finished. Beginning thorough search... 
     ## Finished. Inferring ancestral states using marginal reconstruction.
@@ -426,10 +427,10 @@ print(out.equal)
     ## 
     ## Rates
     ##          1        2        3        4
-    ## 1       NA 51.88163 51.88163       NA
-    ## 2 51.88163       NA       NA 51.88163
-    ## 3 51.88163       NA       NA 51.88163
-    ## 4       NA 51.88163 51.88163       NA
+    ## 1       NA 22.29578 22.29578       NA
+    ## 2 22.29578       NA       NA 22.29578
+    ## 3 22.29578       NA       NA 22.29578
+    ## 4       NA 22.29578 22.29578       NA
     ## 
     ## Arrived at a reliable solution 
     ## 
@@ -441,15 +442,15 @@ print(out.corr)
 
     ## 
     ## Fit
-    ##      -lnL     AIC     AICc ntax
-    ##  -134.977 273.954 274.0777  100
+    ##      -lnL      AIC     AICc ntax
+    ##  -135.653 275.3059 275.4296  100
     ## 
     ## Rates
     ##          1        2        3        4
-    ## 1       NA 93.14439 93.14439       NA
-    ## 2 93.14439       NA       NA 45.48767
-    ## 3 93.14439       NA       NA 45.48767
-    ## 4       NA 93.14439 93.14439       NA
+    ## 1       NA 16.69833 16.69833       NA
+    ## 2 16.69833       NA       NA 8.840293
+    ## 3 16.69833       NA       NA 8.840293
+    ## 4       NA 16.69833 16.69833       NA
     ## 
     ## Arrived at a reliable solution 
     ## 
@@ -460,7 +461,7 @@ print(out.corr)
 print(out.equal$AIC-out.corr$AIC)
 ```
 
-    ## [1] 5.304862
+    ## [1] 3.952966
 
 ## Answer the Questions:
 
