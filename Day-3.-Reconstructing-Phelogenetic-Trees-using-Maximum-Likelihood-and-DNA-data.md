@@ -48,7 +48,7 @@ Let’s run the simplest analysis that treats the three genes as separate
 partitions and assigns to each one a GTR+G model.
 
 ``` bash
-iqtree2 -spp partition_2.txt -bb 1000 -pre analysis_1
+iqtree2 -spp partition_1.txt -bb 1000 -pre analysis_1
 ```
 
 -   *-spp* specifies partition file partition_1.tx
@@ -62,7 +62,7 @@ Now, let’s complicate our analysis by using a more complex partitioning
 scheme + partitioning and model selection.
 
 ``` bash
-iqtree2 -spp partition_1.txt -m TESTMERGE -rcluster 10 -bb 1000 -pre analysis_2
+iqtree2 -spp partition_2.txt -m TESTMERGE -rcluster 10 -bb 1000 -pre analysis_2
 ```
 
 -   *-m* performs standard model selection; *-m TESTMERGE* selects
