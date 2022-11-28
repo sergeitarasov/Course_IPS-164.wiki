@@ -79,9 +79,9 @@ iqtree2 -spp partition_2.txt -m TESTMERGE -rcluster 10 -bb 1000 -pre analysis_2
 
 # Additonal Info
 
--   Install [Beast2](https://www.beast2.org) and
+-   Install [Beast2](https://github.com/CompEvol/beast2/releases/tag/v2.6.6) and
     [Tracer](http://tree.bio.ed.ac.uk/software/tracer/) for tomorrow’s
-    demo
+    demo. We are going to use ealier version of Beast2  2.6.6.
 
 -   [phylotaR](https://github.com/ropensci/phylotaR) R package for fast
     Automated Retrieval of Orthologous DNA Sequences from GenBank.
