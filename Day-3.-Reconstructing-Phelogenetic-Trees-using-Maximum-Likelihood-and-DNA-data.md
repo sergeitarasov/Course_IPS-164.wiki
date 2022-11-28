@@ -24,8 +24,8 @@ are orthologous.
 
 We will use mafft for aligning sequences. Mafft is the powerful software
 that includes many different algorithms. For this demo, we will use the
-default settings of mafft to quickly align the sequences. If you do not
-have mafft installed locally use the [online
+default settings of mafft to align the sequences. If you do not have
+mafft installed locally use the [online
 version](https://mafft.cbrc.jp/alignment/server/)
 
 ``` bash
@@ -49,7 +49,7 @@ Let’s run the simplest analysis that treats the three genes as separate
 partitions and assigns to each one a GTR+G model.
 
 ``` bash
-iqtree -spp partition_1.txt -bb 1000 -pre part_simple
+iqtree2 -spp partition_1.txt -bb 1000 -pre part_simple
 ```
 
 -   *-spp* specifies partition file partition_1.tx
@@ -63,7 +63,7 @@ Now, let’s complicate our analysis by using a more complex partitioning
 scheme + partitioning and model selection.
 
 ``` bash
-iqtree -spp partition_1.txt -m TESTMERGE -rcluster 10 -bb 1000 -pre part_Best
+iqtree2 -spp partition_1.txt -m TESTMERGE -rcluster 10 -bb 1000 -pre part_Best
 ```
 
 -   *-m* performs standard model selection; *-m TESTMERGE* selects
@@ -94,7 +94,3 @@ iqtree -spp partition_1.txt -m TESTMERGE -rcluster 10 -bb 1000 -pre part_Best
     supermatrix and supertree approach. It uses phylotaR. Here is the
     [tutorial](https://github.com/AntonelliLab/supersmartR-workshop/tree/master/pipelines)
     for constructing big matrices
-
--   There is an additional tutorial, if you are interested,
-    *Correlated_trait_evo.R* for testing correlated trait evolution in
-    the folder *Additional_tutorials*
