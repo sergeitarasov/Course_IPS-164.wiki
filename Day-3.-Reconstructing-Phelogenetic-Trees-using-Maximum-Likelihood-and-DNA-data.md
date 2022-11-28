@@ -15,10 +15,10 @@ Tree inference with molecular data includes the following steps:
 
 ## 1. Getting orthologous sequences
 
-Go to *Analyses* folder. It includes three unaligned fasta files which
-are mitochondrial genes (COI, COII, 16s) of 10 dung beetle species from
-the tribe Oniticellini. We assume that the sequences within each file
-are orthologous.
+Go to *Day_3-Materials* folder. It includes three unaligned fasta files
+which are mitochondrial genes (COI, COII, 16s) of 10 dung beetle species
+from the tribe Oniticellini. We assume that the sequences within each
+file are orthologous.
 
 ## 2. Alignment
 
