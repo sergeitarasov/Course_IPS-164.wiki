@@ -17,8 +17,7 @@ Tree inference with molecular data includes the following steps:
 
 Go to *Day_3-Materials* folder. It includes three unaligned fasta files
 which are mitochondrial genes (COI, COII, 16s) of 10 dung beetle species
-from the tribe Oniticellini. We assume that the sequences within each
-file are orthologous.
+from the tribe Oniticellini. These sequences are orthologous.
 
 ## 2. Alignment
 
@@ -39,17 +38,17 @@ Open aligned fasta files in Jalview.
 ## 3&4. Model selection & Tree inference
 
 Now, we are ready to run tree inference with iqtree. For Windows users:
-copy the two files form the iqtree *bin* folder to our *Analysis*
-folder; using command line tool cmd navigate to *Analysis* folder by
-typing *cd “X:\YOUR_PATH\Analysis”*. Now you use can iqtree from within
-the command line. More help is
+copy the two files form the iqtree *bin* folder to our *Day_3-Materials*
+folder. Next, using the command line tool cmd navigate to *Analysis*
+folder by typing *cd “X:\YOUR_PATH\Analysis”*. Now you use can iqtree
+from within the command line. More help is
 [here](http://www.iqtree.org/doc/Quickstart).
 
 Let’s run the simplest analysis that treats the three genes as separate
 partitions and assigns to each one a GTR+G model.
 
 ``` bash
-iqtree2 -spp partition_1.txt -bb 1000 -pre part_simple
+iqtree2 -spp partition_1.txt -bb 1000 -pre analysis_1
 ```
 
 -   *-spp* specifies partition file partition_1.tx
@@ -63,7 +62,7 @@ Now, let’s complicate our analysis by using a more complex partitioning
 scheme + partitioning and model selection.
 
 ``` bash
-iqtree2 -spp partition_1.txt -m TESTMERGE -rcluster 10 -bb 1000 -pre part_Best
+iqtree2 -spp partition_1.txt -m TESTMERGE -rcluster 10 -bb 1000 -pre analysis_2
 ```
 
 -   *-m* performs standard model selection; *-m TESTMERGE* selects
